@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="az"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20364d"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="babayevvh.4"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>babayevvh.4 Azərbaycan Pul Sayğacı</title>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#18212f}
+main{max-width:620px;margin:auto;background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 22px #0001}
+h1{text-align:center;font-size:22px;margin:5px 0 6px}.sub{text-align:center;color:#687386;margin:0 0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:#f5f7fa;border-radius:12px;padding:11px}
+label{display:block;font-weight:700;margin-bottom:7px}input{width:100%;padding:12px;border:1px solid #ccd3dd;border-radius:9px;font-size:18px;background:white}
+small{display:block;color:#687386;margin-top:6px}.total{margin-top:16px;background:#eaf7ef;border-radius:14px;padding:17px;text-align:center}
+.total span{display:block;color:#42634d;font-size:12px;font-weight:700}#sum{font-size:30px;font-weight:800;color:#14783a;margin-top:4px}
+button{width:100%;margin-top:13px;padding:13px;border:0;border-radius:10px;background:#253449;color:white;font-size:16px;font-weight:700}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>babayevvh.4 Azərbaycan Pul Sayğacı 🇦🇿</h1>
+<p class="sub">Pul vahidlərinin sayını yaz, ümumi məbləğ avtomatik hesablansın.</p>
+<div class="grid" id="items"></div>
+<div class="total"><span>ÜMUMİ MƏBLƏĞ</span><div id="sum">0,00 AZN</div></div>
+<button onclick="resetAll()">Hamısını sıfırla</button>
+</main><script>
+const money=[["1 qəpik",1],["3 qəpik",3],["5 qəpik",5],["10 qəpik",10],["20 qəpik",20],["50 qəpik",50],["1 manat",100],["5 manat",500],["10 manat",1000],["20 manat",2000],["50 manat",5000],["100 manat",10000],["200 manat",20000]];
+const root=document.getElementById('items');
+money.forEach(([name,value],i)=>{const box=document.createElement('div');box.className='item';box.innerHTML=`<label for="n${i}">${name}</label><input id="n${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="Sayını yaz"><small id="v${i}">Cəmi: 0,00 AZN</small>`;root.appendChild(box);box.querySelector('input').addEventListener('input',calc);});
+function fmt(n){return (n/100).toLocaleString('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' AZN'}
+function calc(){let total=0;money.forEach(([name,value],i)=>{let count=Math.max(0,Math.floor(Number(document.getElementById('n'+i).value)||0));total+=count*value;document.getElementById('v'+i).textContent='Cəmi: '+fmt(count*value)});document.getElementById('sum').textContent=fmt(total)}
+function resetAll(){money.forEach((_,i)=>document.getElementById('n'+i).value='');calc()}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
